@@ -1,0 +1,1122 @@
+<!DOCTYPE html><html lang="en">
+
+<head>
+
+    <meta charset="utf-8">
+
+    <title>City Pulse - Transforming Civic Engagement</title>
+
+    <meta name="description" content="Description">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+        
+    <link rel="icon" href="assets/img/favicon/pulso-logo.svg" type="image/svg+xml"/>
+    <link rel="icon" href="assets/img/favicon/pulso-logo.svg" sizes="32x32"/>
+    <link rel="icon" href="assets/img/favicon/pulso-logo.svg" sizes="192x192"/>
+    <link rel="apple-touch-icon" href="assets/img/favicon/pulso-logo.svg"/>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="preload" href="assets/fonts/source-sans-pro-v21-latin/source-sans-pro-v21-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/source-sans-pro-v21-latin/source-sans-pro-v21-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/montserrat-v25-latin/montserrat-v25-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/montserrat-v25-latin/montserrat-v25-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/montserrat-v25-latin/montserrat-v25-latin-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/playfair-display-v30-latin/playfair-display-v30-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/playfair-display-v30-latin/playfair-display-v30-latin-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/playfair-display-v30-latin/playfair-display-v30-latin-900.woff2" as="font" type="font/woff2" crossorigin>
+
+<style>
+/* Spline Section Styles */
+.spline-section {
+    height: 100vh;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    background: #000;
+}
+
+.spline-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.spline-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+    background: #000;
+}
+
+.spline-container iframe.loaded {
+    opacity: 1;
+}
+
+/* Video Section Styles for Bottom */
+.video-section-bottom {
+    height: 100vh;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    background: #000;
+    margin-top: 50px;
+}
+
+.video-container-bottom {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.video-container-bottom iframe {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100vw;
+    height: 100vh;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    border: none;
+}
+
+/* Loading State */
+.spline-loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 10;
+    color: white;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 30px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+.loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top: 3px solid #667eea;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.spline-loading p {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Error State */
+.spline-error {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 10;
+    color: white;
+    background: rgba(0, 0, 0, 0.9);
+    padding: 30px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+.spline-error button {
+    background: #667eea;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.spline-error button:hover {
+    background: #5a6fd8;
+    transform: translateY(-2px);
+}
+
+/* Fallback content styles */
+.spline-fallback {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+    z-index: 5;
+}
+
+.spline-fallback h2 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    animation: fadeInUp 1s ease-out;
+}
+
+.spline-fallback p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    animation: fadeInUp 1s ease-out 0.3s both;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Header text optimization */
+.header-brand-is {
+    font-size: 14px;
+    line-height: 1.4;
+    max-width: 300px;
+}
+
+@media (max-width: 1200px) {
+    .header-brand-is {
+        font-size: 12px;
+        max-width: 250px;
+    }
+}
+
+/* Mobile optimization */
+@media (max-width: 768px) {
+    .spline-fallback h2 {
+        font-size: 2rem;
+    }
+    
+    .spline-fallback p {
+        font-size: 1rem;
+    }
+    
+    .spline-loading,
+    .spline-error {
+        padding: 20px;
+        margin: 0 20px;
+    }
+    
+    .header-brand-is {
+        font-size: 11px;
+        max-width: 200px;
+    }
+}
+
+/* Intro section text optimization */
+.intro-heading h1 {
+    font-size: 3.5rem;
+    line-height: 1.1;
+    margin-bottom: 2rem;
+}
+
+/* Keep text highlights red while accent color is red */
+.intro-desc span[style*="color: #e74c3c"] {
+    color: #e74c3c !important;
+}
+
+.intro-desc {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    max-width: 500px;
+}
+
+@media (max-width: 1200px) {
+    .intro-heading h1 {
+        font-size: 3rem;
+    }
+    
+    .intro-desc {
+        font-size: 1rem;
+        max-width: 450px;
+    }
+}
+
+@media (max-width: 768px) {
+    .intro-heading h1 {
+        font-size: 2.2rem;
+    }
+    
+    .intro-desc {
+        font-size: 0.9rem;
+        max-width: 400px;
+    }
+}
+
+@media (max-width: 480px) {
+    .intro-heading h1 {
+        font-size: 1.8rem;
+    }
+    
+    .intro-desc {
+        font-size: 0.85rem;
+        max-width: 350px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</style>
+
+</head>
+
+<body>
+
+	<main class="main">
+
+		<header class="header">
+    <div class="container">
+        <div class="row gy-0 justify-content-between justify-content-md-start">
+            <div class="col col-md-1_3">
+                <div class="header-brand">
+                    <div class="mnu-btn absolute-left crm h-amin">
+                        <svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="9" y="9" height="2" width="18"></rect>
+                        <rect x="5" y="15" height="2" width="22"></rect>
+                        <rect x="5" y="21" height="2" width="14"></rect>
+                        </svg>
+                    </div>
+                    <a href="index.html" class="logo" title="City Pulse">
+                        <span style="font-size: 24px; font-weight: 700; color: #333;">City Pulse</span>
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-1_3 hf-col b-none b-md-block">
+                <div class="header-brand-is hf-amin">
+                    Transforming Civic Engagement Through Community-Driven Solutions
+                </div>
+            </div>
+            <div class="col-auto col-md-1_3 hf-col">
+                <nav class="header-nav">
+                    <div class="secondary-mnu-outer hf-amin b-none b-md-block">
+                        <ul class="secondary-mnu">
+                            <li>
+                                <a href="contact.html" class="nav-link crs">Contact</a>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Spline Model Section -->
+<section class="spline-section">
+    <div class="spline-container">
+        <!-- Loading State -->
+        <div class="spline-loading" id="splineLoading">
+            <div class="loading-spinner"></div>
+            <p>Loading 3D Experience...</p>
+        </div>
+        
+        <!-- Error State -->
+        <div class="spline-error" id="splineError" style="display: none;">
+            <p>Failed to load 3D model</p>
+            <button onclick="retrySplineLoad()">Retry</button>
+        </div>
+        
+        <!-- Spline iframe with optimized parameters -->
+        <iframe 
+            id="splineIframe"
+            src='https://my.spline.design/untitledcopy-3S2b7pYVpp1xjWWuhnpE2Lvx/'
+            frameborder='0' 
+            width='100%' 
+            height='100%'
+            loading="eager"
+            allow="autoplay; fullscreen; camera; microphone; geolocation; gyroscope; accelerometer; magnetometer"
+            onload="onSplineLoad()"
+            onerror="onSplineError()">
+        </iframe>
+    </div>
+</section>
+		
+		<article class="main-body">
+
+			<section class="section intro">
+				<div class="container">
+					<div class="row">
+						<div class="col-md-2_3 offset-md-1_3">
+							<div class="section-heading section-heading-mb-none intro-heading">
+								<h1>Transforming Civic Engagement Through Community-Driven Solutions</h1>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-md-1_3 col-g b-none b-md-block">
+							<div class="btn-outer btn-center btn-hover">
+								<a href="https://my.spline.design/untitled-YGNiH6HEYuxdaJ8B2csTTVx5/" class="btn btn-icon-r45 btn-main" target="_blank">
+									<div class="btn-icon">
+										<svg class="cd-icon" width="85" height="103" viewBox="0 0 85 103" xmlns="http://www.w3.org/2000/svg"><path d="M31.5513 59.1895L31.5513 0.499998L53.4741 0.499999L53.4741 59.1895L53.4741 60.3953L54.3274 59.5433L68.7931 45.0989L84.2924 60.5754L42.5125 102.293L0.732602 60.575L16.2319 45.0985L30.698 59.5433L31.5513 60.3953L31.5513 59.1895Z"/></svg>
+									</div>
+									<span class="btn-text">Discover the Tool Prototype</span>
+									<svg class="sd-stroke" width="390" height="390"><circle class="cdb-circle" cx="50%" cy="50%" r="50%"/></svg>
+								</a>
+							</div>
+						</div>
+						<div class="col-md-1_3 offset-md-1_3">
+							<div class="intro-info">
+								<p class="intro-desc"><strong class="intro-desc-anim">Cities thrive when everyone has a voice, yet tools for community engagement are often <span style="color: #e74c3c;">fragmented</span> or <span style="color: #e74c3c;">inaccessible</span>. <span style="color: #e74c3c;">Pulso</span> is a fully <span style="color: #e74c3c;">crowdsourced</span>, <span style="color: #e74c3c;">open-ended</span>, <span style="color: #e74c3c;">multilingual</span> platform where residents can share experiences, collaborate, and turn ideas into action—shaping the future of their cities through <span style="color: #e74c3c;">active participation</span>.</strong></p>
+								<div class="text-circle intro-text-circle">
+									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 500 500">
+										<path d="M 250, 250m -250, 0a 250,250 0 0,1 500,0a 250,250 0 0,1 -500,0" fill="none" id="intro-textcircle"></path>
+										<text dy="40" textLength="300%"><textPath xlink:href="#intro-textcircle" textLength="300%">Let's do it, my friend.</textPath></text>
+									</svg>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+			<section class="section" id="services">
+				<div class="container">
+					<div class="row">
+						<div class="col-md-2_3 offset-md-1_3">
+							<div class="section-heading">
+								<h2>Services</h2>
+								<div class="sh-line"></div>
+							</div>
+						</div>
+					</div>
+					<div class="row gy-3 iitems icon-items-counter">
+						<div class="col-sm-1_2 col-lg-1_3">
+							<a href="single-service.html" class="iitem">
+								<div class="iitem-center">
+									<div class="iitem-icon iitem-icon-accent svg-fill svg-accent-fill">
+										<svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+											<path d="M20 2C10.06 2 2 10.06 2 20s8.06 18 18 18 18-8.06 18-18S29.94 2 20 2zm0 32c-7.73 0-14-6.27-14-14s6.27-14 14-14 14 6.27 14 14-6.27 14-14 14z"/>
+											<path d="M20 8c-6.63 0-12 5.37-12 12s5.37 12 12 12 12-5.37 12-12-5.37-12-12-12zm0 20c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+											<path d="M20 14c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6z"/>
+										</svg>
+									</div>
+									<h3 class="item-heading-large">Interactive City Mapping</h3>
+									<p class="item-desc">Real-time interactive maps featuring community shares, issues, and engagement opportunities throughout the city.</p>
+									<div class="iitem-numb-abs iitem-numb-abs-1"><span>1</span></div>
+								</div>
+							</a>
+						</div>
+						<div class="col-sm-1_2 col-lg-1_3">
+							<a href="single-service.html" class="iitem">
+								<div class="iitem-center">
+									<div class="iitem-icon iitem-icon-accent svg-fill svg-accent-fill">
+										<svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+											<path d="M20 4C11.16 4 4 11.16 4 20s7.16 16 16 16 16-7.16 16-16S28.84 4 20 4zm-2 24l-8-8 2.83-2.83L18 23.34l11.17-11.17L32 16l-14 12z"/>
+										</svg>
+									</div>
+									<h3 class="item-heading-large">Smart Reporting System</h3>
+									<p class="item-desc">Instant alerts for urgent issues, danger reports, and public safety concerns with direct city integration.</p>
+									<div class="iitem-numb-abs"><span>2</span></div>
+								</div>
+							</a>
+						</div>
+						<div class="col-sm-1_2 col-lg-1_3">
+							<a href="single-service.html" class="iitem">
+								<div class="iitem-center">
+									<div class="iitem-icon iitem-icon-accent svg-fill svg-accent-fill">
+										<svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+											<path d="M20 2C10.06 2 2 10.06 2 20s8.06 18 18 18 18-8.06 18-18S29.94 2 20 2zm-2 28l-8-8 2.83-2.83L18 27.34l11.17-11.17L32 20l-14 12z"/>
+											<path d="M20 8c-6.63 0-12 5.37-12 12s5.37 12 12 12 12-5.37 12-12-5.37-12-12-12zm0 20c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+										</svg>                                        
+									</div>
+									<h3 class="item-heading-large">Community Solution Platform</h3>
+									<p class="item-desc">Collaborative ideation, voting, and implementation tracking for community-driven problem-solving.</p>
+									<div class="iitem-numb-abs"><span>3</span></div>
+								</div>
+							</a>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-1">
+							<div class="section-footer">
+								<div class="row align-items-md-center">
+									<div class="col-md-2_3 col-lg-1_3 offset-lg-1_3">
+																			<div class="section-footer-content accent-color article">
+										<p>Pulso transforms civic engagement by connecting residents directly with their city government through real-time reporting, collaborative problem-solving, and transparent implementation tracking.</p>
+									</div>
+									</div>
+									<div class="col-md-1_3 col-gr">
+										<div class="btn-outer btn-center btn-anim btn-hover">
+											<a href="https://docs.google.com/presentation/d/e/2PACX-1vRzBZzf_IIN-nJofDUGVLz4w3ip4hxGJlQZpeA2pKMhCBTlEco0fDAKnoqyMCQ5yP3hKzqFl_2kX9mx/pubembed?start=false&loop=false&delayms=3000" target="_blank" class="btn btn-main crh btn-icon-r45">
+												<div class="btn-icon">
+													<svg class="cd-icon" width="85" height="103" viewBox="0 0 85 103" xmlns="http://www.w3.org/2000/svg">
+														<path d="M31.5513 59.1895L31.5513 0.499998L53.4741 0.499999L53.4741 59.1895L53.4741 60.3953L54.3274 59.5433L68.7931 45.0989L84.2924 60.5754L42.5125 102.293L0.732602 60.575L16.2319 45.0985L30.698 59.5433L31.5513 60.3953L31.5513 59.1895Z"></path>
+													</svg>
+												</div>
+												<span class="btn-text">The Story</span>
+												<svg class="sd-stroke" width="390" height="390"><circle class="cdb-circle" cx="50%" cy="50%" r="50%"></circle></svg>
+											</a>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+			<section class="section">
+				<div class="container">
+					<div class="row">
+						<div class="col-md-2_3 offset-md-1_3">
+							<div class="section-heading">
+								<h2>Why choose us</h2>
+								<div class="sh-line"></div>
+							</div>
+						</div>
+					</div>
+					<div class="row align-items-center decor-anim">
+						<div class="col-md-1_3 col-d b-none b-md-block">
+							<div class="ifn-decor">
+								<svg viewBox="0 0 167 297" width="167" height="297"><use xlink:href="assets/img/sprite.svg#arrows-decor-rtbl"></use></svg>
+							</div>
+						</div>
+						<div class="col-md-2_3">
+							<div class="row nitems">
+								<div class="col-md-1_2">
+									<div class="nitem">
+										<div class="nitem-numb">01.</div>
+										<h3 class="item-heading-large">
+											Continuous Civic Engagement
+										</h3>
+										<p class="item-desc">Unlike other platforms that focus only on early planning, Pulso sustains engagement throughout the entire process—from idea to implementation.</p>
+									</div>
+								</div>
+								<div class="col-md-1_2">
+									<div class="nitem">
+										<div class="nitem-numb">02.</div>
+										<h3 class="item-heading-large">
+											Real-Time Municipal Integration
+										</h3>
+										<p class="item-desc">Direct connection with city systems ensures immediate response to urgent issues and transparent tracking of solution implementation.</p>
+									</div>
+								</div>
+								<div class="col-md-1_2">
+									<div class="nitem">
+										<div class="nitem-numb">03.</div>
+										<h3 class="item-heading-large">
+											Community-Driven <br> Problem Solving
+										</h3>
+										<p class="item-desc">Residents don't just report issues—they collaborate, vote, and shape solutions through our innovative ideation platform.</p>
+									</div>
+								</div>
+								<div class="col-md-1_2">
+									<div class="nitem">
+										<div class="nitem-numb">04.</div>
+										<h3 class="item-heading-large">
+											Multilingual & <br> Accessible Design
+										</h3>
+										<p class="item-desc">Our platform ensures equitable engagement by supporting multiple languages and maintaining high usability for all residents.</p>
+									</div>
+								</div>
+								<div class="col-md-1_2">
+									<div class="nitem">
+										<div class="nitem-numb">05.</div>
+										<h3 class="item-heading-large">
+											Free for Residents
+										</h3>
+										<p class="item-desc">Residents access the platform completely free, ensuring broad participation and equitable civic engagement for all.</p>
+									</div>
+								</div>
+								<div class="col-md-1_2">
+									<div class="nitem">
+										<div class="nitem-numb">06.</div>
+										<h3 class="item-heading-large">
+											Proven Scalable Model
+										</h3>
+										<p class="item-desc">Our NYC pilot establishes a replicable framework for cities nationwide seeking authentic community engagement.</p>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+			<section class="section">
+				<div class="container">
+					<div class="row">
+						<div class="col-md-2_3 offset-md-1_3">
+							<div class="section-heading">
+								<h2>How Pulso Works</h2>
+								<div class="sh-line"></div>
+							</div>
+						</div>
+					</div>
+					<!-- First Row: Input & Processing -->
+					<div class="row gy-3 iitems icon-items-counter" style="margin-bottom: 3rem;">
+						<div class="col-sm-1_2 col-lg-1_2">
+							<div class="brand-item">
+								<div class="brand-item-center">
+									<div class="brand-item-icon">
+										<svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+											<circle cx="20" cy="20" r="18" fill="#333"/>
+										</svg>
+									</div>
+									<h4>RESIDENT SHARING</h4>
+									<p>Real-time community input</p>
+								</div>
+							</div>
+						</div>
+						<div class="col-sm-1_2 col-lg-1_2">
+							<div class="brand-item">
+								<div class="brand-item-center">
+									<div class="brand-item-icon">
+										<svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+											<circle cx="20" cy="20" r="18" fill="#333"/>
+										</svg>
+									</div>
+									<h4>AI CLASSIFICATION</h4>
+									<p>Preliminary categorization</p>
+								</div>
+							</div>
+						</div>
+					</div>
+					
+					<!-- Second Row: Instant, Issues, Alert -->
+					<div class="row gy-3 iitems icon-items-counter" style="margin-bottom: 3rem;">
+						<div class="col-sm-1_2 col-lg-1_3">
+							<div class="brand-item">
+								<div class="brand-item-center">
+									<div class="brand-item-icon">
+										<svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+											<circle cx="20" cy="20" r="18" fill="#4CAF50"/>
+										</svg>
+									</div>
+									<h4>INSTANT</h4>
+									<p>Non-urgent events</p>
+								</div>
+							</div>
+						</div>
+						<div class="col-sm-1_2 col-lg-1_3">
+							<div class="brand-item">
+								<div class="brand-item-center">
+									<div class="brand-item-icon">
+										<svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+											<circle cx="20" cy="20" r="18" fill="#FFC107"/>
+										</svg>
+									</div>
+									<h4>ISSUES</h4>
+									<p>Community problems</p>
+								</div>
+							</div>
+						</div>
+						<div class="col-sm-1_2 col-lg-1_3">
+							<div class="brand-item">
+								<div class="brand-item-center">
+									<div class="brand-item-icon">
+										<svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+											<circle cx="20" cy="20" r="18" fill="#F44336"/>
+										</svg>
+									</div>
+									<h4>ALERT</h4>
+									<p>Urgent emergencies</p>
+								</div>
+							</div>
+						</div>
+					</div>
+					
+					<!-- Third Row: Voting (aligned with Issues) and Reporting -->
+					<div class="row gy-3 iitems icon-items-counter">
+						<div class="col-sm-1_2 col-lg-1_3">
+							<div class="brand-item" style="border: 2px solid #FFC107; border-radius: 8px; padding: 10px;">
+								<div class="brand-item-center">
+									<div class="brand-item-icon">
+										<svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+											<circle cx="20" cy="20" r="18" fill="#333"/>
+										</svg>
+									</div>
+									<h4>COMMUNITY VOTING</h4>
+									<p>Residents vote on priorities</p>
+								</div>
+							</div>
+						</div>
+						<div class="col-sm-1_2 col-lg-1_3">
+							<div class="brand-item" style="border: 2px solid #F44336; border-radius: 8px; padding: 10px;">
+								<div class="brand-item-center">
+									<div class="brand-item-icon">
+										<svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+											<circle cx="20" cy="20" r="18" fill="#333"/>
+										</svg>
+									</div>
+									<h4>MUNICIPAL REPORTING</h4>
+									<p>Direct reporting to city departments</p>
+								</div>
+							</div>
+						</div>
+						<div class="col-sm-1_2 col-lg-1_3">
+							<div class="brand-item" style="border: 2px solid #F44336; border-radius: 8px; padding: 10px;">
+								<div class="brand-item-center">
+									<div class="brand-item-icon">
+										<svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+											<circle cx="20" cy="20" r="18" fill="#333"/>
+										</svg>
+									</div>
+									<h4>SOLUTION TRACKING</h4>
+									<p>Monitor implementation progress</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+			<section class="section">
+				<div class="container">
+					<div class="row">
+						<div class="col-md-2_3 offset-md-1_3">
+							<div class="section-heading">
+								<h2>What's More</h2>
+								<div class="sh-line"></div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-1">
+							<div class="accordion">
+								<ul class="list-style-none accordion-list">
+									<li class="accordion-item active">
+										<div class="row gy-0">
+											<div class="col-md-1_3">
+												<div class="accordion-counter-outer">
+													<div class="accordion-counter">01.</div>
+												</div>
+											</div>
+											<div class="col-md-2_3">
+												<div class="accordion-toggle">
+													<div class="accordion-heading">Solution & Vision</div>
+													<div class="accordion-btn">
+														<div class="btn btn-min crm mc"><div></div></div>
+													</div>
+												</div>
+												<div class="accordion-content article" style="display:block;">
+													<p>While platforms like Jigsaw focus on early city planning, Pulso sustains engagement throughout the process—allowing residents to track, shape, and monitor how their ideas are implemented. Through a crowdsourced mapping platform, Pulso fosters continuous civic dialogue, strengthens neighborhoods, informs municipal decision-making, and ensures governments remain accountable. Our NYC pilot establishes a scalable model for cities nationwide seeking authentic community engagement and collaborative governance.</p>
+												</div>
+											</div>
+										</div>
+									</li>
+									<li class="accordion-item">
+										<div class="row gy-0">
+											<div class="col-md-1_3">
+												<div class="accordion-counter-outer">
+													<div class="accordion-counter">02.</div>
+												</div>
+											</div>
+											<div class="col-md-2_3">
+												<div class="accordion-toggle">
+													<div class="accordion-heading">Expected Impact</div>
+													<div class="accordion-btn">
+														<div class="btn btn-min crm mc"><div></div></div>
+													</div>
+												</div>
+												<div class="accordion-content article">
+													<p>Within the first year, Pulso aims to engage a growing user base, generate community-driven solutions, and partner with multiple municipal departments. Success is measured by user participation, adoption of solutions, and overall improvements in civic engagement and satisfaction.</p>
+												</div>
+											</div>
+										</div>
+									</li>
+									<li class="accordion-item">
+										<div class="row gy-0">
+											<div class="col-md-1_3">
+												<div class="accordion-counter-outer">
+													<div class="accordion-counter">03.</div>
+												</div>
+											</div>
+											<div class="col-md-2_3">
+												<div class="accordion-toggle">
+													<div class="accordion-heading">Market Opportunity & Competitive Advantage</div>
+													<div class="accordion-btn">
+														<div class="btn btn-min crm mc"><div></div></div>
+													</div>
+												</div>
+												<div class="accordion-content article">
+													<p>The civic technology market is rapidly expanding as cities seek meaningful engagement tools. Pulso uniquely combines real-time reporting, collaborative solution design, priority voting, and direct municipal integration—moving beyond problem identification to lasting, community-driven problem-solving. This active, participatory approach strengthens neighborhoods, enhances service responsiveness, and provides governments with actionable, resident-validated insights.</p>
+												</div>
+											</div>
+										</div>
+									</li>
+									<li class="accordion-item">
+										<div class="row gy-0">
+											<div class="col-md-1_3">
+												<div class="accordion-counter-outer">
+													<div class="accordion-counter">04.</div>
+												</div>
+											</div>
+											<div class="col-md-2_3">
+												<div class="accordion-toggle">
+													<div class="accordion-heading">Current Progress & Team</div>
+													<div class="accordion-btn">
+														<div class="btn btn-min crm mc"><div></div></div>
+													</div>
+												</div>
+												<div class="accordion-content article">
+													<p>We have developed a working prototype with core mapping and reporting features. Our team brings expertise in urban and scalable design from Columbia GSAPP, combined with experience in user experience design, community engagement research, and civic technology development.</p>
+												</div>
+											</div>
+										</div>
+									</li>
+									<li class="accordion-item">
+										<div class="row gy-0">
+											<div class="col-md-1_3">
+												<div class="accordion-counter-outer">
+													<div class="accordion-counter">05.</div>
+												</div>
+											</div>
+											<div class="col-md-2_3">
+												<div class="accordion-toggle">
+													<div class="accordion-heading">Business Model</div>
+													<div class="accordion-btn">
+														<div class="btn btn-min crm mc"><div></div></div>
+													</div>
+												</div>
+												<div class="accordion-content article">
+													<p>Pulso is a mission-driven platform funded through municipal contracts and philanthropic partnerships. Cities pay for analytics and integration services, while residents access the platform for free, ensuring broad participation and equitable engagement.</p>
+												</div>
+											</div>
+										</div>
+									</li>
+									<li class="accordion-item">
+										<div class="row gy-0">
+											<div class="col-md-1_3">
+												<div class="accordion-counter-outer">
+													<div class="accordion-counter">06.</div>
+												</div>
+											</div>
+											<div class="col-md-2_3">
+												<div class="accordion-toggle">
+													<div class="accordion-heading">Funding Request</div>
+													<div class="accordion-btn">
+														<div class="btn btn-min crm mc"><div></div></div>
+													</div>
+												</div>
+												<div class="accordion-content article">
+													<p>We are requesting $25,000 from the Tamer Fund to enhance interactive mapping features, conduct beta testing with NYC municipal partners, launch community engagement campaigns, and integrate the platform with city systems.</p>
+												</div>
+											</div>
+										</div>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+		</article>
+
+		<!-- YouTube Video Section at Bottom -->
+		<section class="video-section-bottom">
+			<div class="video-container-bottom">
+				<iframe 
+					src="https://www.youtube.com/embed/TDKvyYByQ2E?autoplay=1&mute=1&loop=1&playlist=TDKvyYByQ2E&controls=0&showinfo=0&rel=0&modestbranding=1"
+					frameborder="0" 
+					allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+					allowfullscreen>
+				</iframe>
+			</div>
+		</section>
+
+		<!-- Begin footer -->
+<footer class="footer footer-fixed">
+    <div class="footer-container">
+        <nav class="social-links-nav">
+            <ul class="social-links">
+                <li>
+                    <a href="https://www.linkedin.com/company/pulso-inspire-solutions/" class="crm" aria-label="LinkedIn" rel="noopener nofollow" target="_blank">
+                        <svg width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"></path></svg>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="copyright">© 2025 - Pulso</div>
+    </div>
+</footer><!-- End footer -->
+
+<div class="lines">
+    <div class="container">
+        <div class="row gy-0">
+            <div class="col"></div>
+            <div class="col"></div>
+            <div class="col"></div>
+        </div>
+    </div>
+</div>
+
+<div class="preloader active"><div></div></div>
+
+
+
+        <nav class="spf main-menu">
+    <div class="mm-container">
+        <div></div>
+        <div class="mm-body">
+            <div class="container">
+                <div class="row gy-0">
+                    <div class="col-md-2_3">
+                        <div class="mm-outer">
+                            <ul class="mm-list">
+                                <li>
+                                    <a data-title="Home" href="index.html"><span>Home</span></a>
+                                </li>
+
+                                <li>
+                                    							<a data-title="The Story" href="https://docs.google.com/presentation/d/e/2PACX-1vRzBZzf_IIN-nJofDUGVLz4w3ip4hxGJlQZpeA2pKMhCBTlEco0fDAKnoqyMCQ5yP3hKzqFl_2kX9mx/pubembed?start=false&loop=false&delayms=3000" target="_blank"><span>The Story</span></a>
+                                </li>
+                                <li>
+                                    <a data-title="Contact" href="contact.html"><span>Contact</span></a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-1_3">
+                        <div class="mm-contacts">
+                            <div class="mmc-item">
+                                <div class="mmc-label">Team:</div>
+                                <ul class="mmc-list">
+                                    <li><a href="https://www.f6s.com/julia-kwon#about" target="_blank">Julia Kwon - Co-founder</a></li>
+                                    <li><a href="https://www.f6s.com/siqi-zhang#about" target="_blank">Siqi Zhang - Co-founder</a></li>
+                                </ul>
+                            </div>
+                            <div class="mmc-item">
+                                <div class="mmc-label">Location:</div>
+                                <ul class="mmc-list">
+                                    <li>New York City, NY</li>
+                                    <li>Columbia University</li>
+                                </ul>
+                            </div>
+                            <div class="mmc-item">
+                                <div class="mmc-label">Connect:</div>
+                                <ul class="mmc-list">
+                                    <li><a href="https://www.linkedin.com/company/pulso-inspire-solutions/" target="_blank">LinkedIn</a></li>
+                                    <li><a href="mailto:sz3304@columbia.edu">sz3304@columbia.edu</a></li>
+                                </ul>
+                            </div>
+                            <div class="mmc-item">
+                                <ul class="social-links mm-social">
+                                    <li>
+                                        <a href="https://www.linkedin.com/company/pulso-inspire-solutions/" class="crm" aria-label="LinkedIn" rel="noopener nofollow" target="_blank">
+                                            <svg width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"></path></svg>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="mm-footer">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-2_3">
+                        <div class="mmf-container">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="lines">
+            <div class="container">
+                <div class="row gy-0">
+                    <div class="col"></div>
+                    <div class="col"></div>
+                    <div class="col"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+	</main>
+
+	<script src="assets/libs/lozad/lozad.min.js"></script>
+<script src="assets/js/custom.js"></script>
+
+<!-- Spline Optimization Scripts -->
+<script>
+// Spline loading and error handling with optimized approach
+let splineLoadAttempts = 0;
+const maxRetries = 2;
+let loadTimeout;
+
+function onSplineLoad() {
+    console.log('Spline model loaded successfully');
+    
+    // Clear any existing timeout
+    if (loadTimeout) {
+        clearTimeout(loadTimeout);
+    }
+    
+    const iframe = document.getElementById('splineIframe');
+    const loading = document.getElementById('splineLoading');
+    
+    // Hide loading state
+    if (loading) {
+        loading.style.display = 'none';
+    }
+    
+    // Show iframe with fade-in effect
+    if (iframe) {
+        iframe.classList.add('loaded');
+    }
+}
+
+function onSplineError() {
+    console.error('Failed to load Spline model');
+    
+    // Clear any existing timeout
+    if (loadTimeout) {
+        clearTimeout(loadTimeout);
+    }
+    
+    retrySplineLoad();
+}
+
+function retrySplineLoad() {
+    if (splineLoadAttempts >= maxRetries) {
+        showFallbackContent();
+        return;
+    }
+    
+    splineLoadAttempts++;
+    const iframe = document.getElementById('splineIframe');
+    const loading = document.getElementById('splineLoading');
+    
+    // Show loading state
+    if (loading) {
+        loading.style.display = 'block';
+        loading.querySelector('p').textContent = `Retrying... (${splineLoadAttempts}/${maxRetries})`;
+    }
+    
+    if (iframe) {
+        // Add a small delay before retrying
+        setTimeout(() => {
+            iframe.src = 'https://my.spline.design/untitledcopy-3S2b7pYVpp1xjWWuhnpE2Lvx/';
+        }, 1000);
+    }
+}
+
+function showFallbackContent() {
+    const container = document.querySelector('.spline-container');
+    if (container) {
+        container.innerHTML = `
+            <div class="spline-fallback">
+                <div>
+                    <h2>Welcome to City Pulse</h2>
+                    <p>Transforming Civic Engagement Through Community-Driven Solutions</p>
+                    <button onclick="retrySplineLoad()" style="background: white; color: #667eea; padding: 12px 24px; border: none; border-radius: 8px; margin-top: 20px; cursor: pointer; font-weight: 500;">Try Again</button>
+                </div>
+            </div>
+        `;
+    }
+}
+
+// Set a timeout for initial load
+document.addEventListener('DOMContentLoaded', function() {
+    loadTimeout = setTimeout(() => {
+        const iframe = document.getElementById('splineIframe');
+        const loading = document.getElementById('splineLoading');
+        
+        if (loading && loading.style.display !== 'none' && iframe) {
+            console.log('Spline load timeout, retrying...');
+            retrySplineLoad();
+        }
+    }, 8000); // 8 second timeout
+});
+
+// Reset attempts when user comes back to the page
+document.addEventListener('visibilitychange', function() {
+    if (!document.hidden && splineLoadAttempts > 0) {
+        splineLoadAttempts = 0;
+    }
+});
+
+
+
+// Smooth scroll for anchor links
+document.addEventListener('DOMContentLoaded', function() {
+    const links = document.querySelectorAll('a[href^="#"]');
+    
+    links.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            const targetId = this.getAttribute('href').substring(1);
+            const targetElement = document.getElementById(targetId);
+            
+            if (targetElement) {
+                targetElement.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+});
+</script>
+
+
+
+</body>
+</html>
